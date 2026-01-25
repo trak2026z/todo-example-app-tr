@@ -83,6 +83,16 @@ jobs:
     needs: docker
 
     steps:
+      - name: Upload docker-stack.yml to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.REMOTE_HOST }}
+          username: ${{ secrets.REMOTE_USER }}
+          key: ${{ secrets.REMOTE_PRIVATE_KEY }}
+          source: './docker-stack.yml'
+          target: '/home/${{ secrets.REMOTE_USER }}'
+          debug: true
+
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.1.0
         with:

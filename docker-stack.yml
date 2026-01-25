@@ -1,4 +1,4 @@
-version: "3.8"
+version: '3.8'
 
 services:
   todo_app:
@@ -9,31 +9,27 @@ services:
       replicas: 1
       restart_policy:
         condition: on-failure
-      labels:
-        - "traefik.enable=true"
-        - "traefik.http.routers.todo_app.rule=Host(`147.93.123.53`)"
-        - "traefik.http.routers.todo_app.entrypoints=web"
-        - "traefik.http.services.todo_app.loadbalancer.server.port=3000"
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.todo_app.rule=Host(`147.93.123.53`)'
+      - 'traefik.http.services.todo_app.loadbalancer.server.port=3000'
+      - 'traefik.http.services.todo_app.loadbalancer.server.scheme=http'
+      - 'traefik.http.services.todo_app.loadbalancer.passhostheader=true'
 
   traefik:
-    image: traefik:v3.1
+    image: traefik:v2.10
     command:
-      - "--api.insecure=true"
-      - "--providers.docker=true"
-      - "--providers.docker.swarmmode=true"
-      - "--providers.docker.exposedbydefault=false"
-      - "--entrypoints.web.address=:80"
+      - '--api.insecure=true'
+      - '--providers.docker=true'
+      - '--providers.docker.exposedbydefault=false'
+      - '--entrypoints.web.address=:80'
     ports:
-      - "80:80"
-      - "8080:8080"
+      - '80:80'
+      - '8080:8080'
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - todo_net
-    deploy:
-      placement:
-        constraints:
-          - node.role == manager
 
 networks:
   todo_net:
